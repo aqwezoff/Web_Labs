@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы – Food Construct</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Иконки действий встроены в разметку как инлайн-SVG (Bootstrap Icons) -->
+
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/orders.css">
+</head>
+
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="index.html">О нас</a>
+            <a href="build-lunch.html">Собрать ланч</a>
+            <a href="checkout.html">Оформить заказ</a>
+            <a href="orders.html" id="active">Заказы</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="orders-title">История заказов</h2>
+
+        <!-- Список заказов: tbody заполняется скриптом -->
+        <table class="orders-table" id="orders-table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Дата оформления</th>
+                    <th>Состав заказа</th>
+                    <th>Стоимость</th>
+                    <th>Время доставки</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+        </table>
+
+        <!-- Показывается, если заказов ещё нет -->
+        <p class="orders-empty" id="orders-empty" hidden>
+            Заказов пока нет. Чтобы оформить заказ, перейдите на страницу
+            <a href="build-lunch.html">Собрать ланч</a>.
+        </p>
+
+        <!-- ===== Модальное окно: просмотр заказа ===== -->
+        <div class="modal-overlay hidden" id="view-modal">
+            <div class="modal">
+                <button type="button" class="modal-close" data-close="view-modal"
+                    aria-label="Закрыть">&#10005;</button>
+                <h3 class="modal-title">Просмотр заказа</h3>
+                <div class="modal-body" id="view-body"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-light" data-close="view-modal">Ок</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Модальное окно: редактирование заказа ===== -->
+        <div class="modal-overlay hidden" id="edit-modal">
+            <div class="modal">
+                <button type="button" class="modal-close" data-close="edit-modal"
+                    aria-label="Закрыть">&#10005;</button>
+                <h3 class="modal-title">Редактирование заказа</h3>
+                <div class="modal-body">
+                    <div class="order-row">
+                        <span>Дата оформления</span>
+                        <span id="edit-created-at"></span>
+                    </div>
+
+                    <h4 class="modal-section">Доставка</h4>
+
+                    <div class="order-row form-row">
+                        <label for="edit-full-name">Имя получателя</label>
+                        <input type="text" id="edit-full-name" name="full_name" required>
+                    </div>
+                    <div class="order-row form-row">
+                        <label for="edit-address">Адрес доставки</label>
+                        <input type="text" id="edit-address" name="delivery_address" required>
+                    </div>
+                    <div class="order-row">
+                        <span>Тип доставки</span>
+                        <span class="radio-group">
+                            <span class="radio-item">
+                                <input type="radio" id="edit-asap" name="edit_delivery_type" value="now">
+                                <label for="edit-asap">Как можно скорее</label>
+                            </span>
+                            <span class="radio-item">
+                                <input type="radio" id="edit-by-time" name="edit_delivery_type" value="by_time">
+                                <label for="edit-by-time">Ко времени</label>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="order-row form-row">
+                        <label for="edit-delivery-time">Время доставки</label>
+                        <input type="time" id="edit-delivery-time" name="delivery_time"
+                            min="07:00" max="23:00" step="300">
+                    </div>
+                    <div class="order-row form-row">
+                        <label for="edit-phone">Телефон</label>
+                        <input type="tel" id="edit-phone" name="phone" required>
+                    </div>
+                    <div class="order-row form-row">
+                        <label for="edit-email">Email</label>
+                        <input type="email" id="edit-email" name="email" required>
+                    </div>
+
+                    <h4 class="modal-section">Комментарий</h4>
+                    <textarea id="edit-comment" name="comment" rows="2"></textarea>
+
+                    <h4 class="modal-section">Состав заказа</h4>
+                    <div id="edit-composition"></div>
+                    <p class="modal-total">Стоимость: <span id="edit-total"></span></p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-light" data-close="edit-modal">Отмена</button>
+                    <button type="button" class="btn-save" id="edit-save">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Модальное окно: подтверждение удаления ===== -->
+        <div class="modal-overlay hidden" id="delete-modal">
+            <div class="modal">
+                <button type="button" class="modal-close" data-close="delete-modal"
+                    aria-label="Закрыть">&#10005;</button>
+                <h3 class="modal-title">Удаление заказа</h3>
+                <div class="modal-body">
+                    <p class="delete-question">Вы уверены, что хотите удалить заказ?</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-light" data-close="delete-modal">Отмена</button>
+                    <button type="button" class="btn-danger" id="delete-confirm">Да</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contacts">
+        <p>Телефон: <a href="tel:+79997775667">+7 (999) 777-56-67</a></p>
+        <p>Email: <a href="mailto:foodconstruct@info.ru">foodconstruct@info.ru</a></p>
+    </footer>
+
+    <script src="dishes.js"></script>
+    <script src="notification.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>

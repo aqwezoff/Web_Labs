@@ -1,0 +1,259 @@
+/* ===== Кастомные стили лендинга (поверх Bootstrap 5) ===== */
+
+/* Базовая типографика: фирменный шрифт проекта */
+.landing-page {
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+}
+
+/* ===== Hero-секция ===== */
+
+.hero {
+    background: linear-gradient(180deg, #fff7f4 0%, #ffffff 100%);
+}
+
+.hero-kicker {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ff6b4a;
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.hero-lead {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #444;
+    max-width: 520px;
+}
+
+.hero-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+/* Фирменная кнопка (Bootstrap не знает про томатный цвет) */
+.btn-brand {
+    background-color: #ff6b4a;
+    border-color: #ff6b4a;
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background-color: #e55a3a;
+    border-color: #e55a3a;
+    color: #fff;
+}
+
+/* ===== Заголовки секций ===== */
+
+.section-title {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* ===== Карточки преимуществ ===== */
+
+.feature-card {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    padding: 30px 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background-color: #fff0eb;
+    color: #ff6b4a;
+    margin-bottom: 18px;
+}
+
+.feature-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.feature-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #555;
+    margin: 0;
+}
+
+/* ===== Блок CTA ===== */
+
+.cta {
+    background-color: #ff6b4a;
+}
+
+.cta-title {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 14px;
+}
+
+.cta-text {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* ===== Форма обратной связи и контакты ===== */
+
+.feedback-form {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    padding: 30px;
+    height: 100%;
+}
+
+.feedback-form .form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.feedback-form .form-control {
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.feedback-form .form-control:focus {
+    border-color: #ff6b4a;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 74, 0.25);
+}
+
+.contacts-card {
+    background-color: #1c1c1c;
+    border-radius: 20px;
+    padding: 30px;
+    color: #eee;
+}
+
+.contacts-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.contacts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.contacts-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 16px;
+}
+
+.contacts-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+.contacts-card a {
+    color: #ff9d87;
+    text-decoration: none;
+}
+
+.contacts-card a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.contacts-note {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+/* ===== Подвал ===== */
+
+.landing-footer {
+    background-color: #1c1c1c;
+    color: #999;
+    font-size: 14px;
+}
+
+/* ===== Уведомление (showNotification из notification.js) ===== */
+
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+    background-color: #fff;
+    border: 1px solid #000;
+    padding: 40px 60px;
+    max-width: 400px;
+    width: max-content;
+}
+
+.notification p {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    color: #000;
+    margin: 0 0 30px;
+}
+
+.notification button {
+    display: block;
+    width: 50%;
+    margin: 0 auto;
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.notification button:hover {
+    background-color: #fff;
+    color: #333;
+}

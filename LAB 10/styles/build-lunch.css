@@ -1,0 +1,357 @@
+/* Сетка для блоков с блюдами */
+.dishes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+/* Карточка блюда */
+.dish-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    border-radius: 35px;
+    cursor: pointer;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+    background-color: white;
+    transition: border 0.3s;
+}
+
+.dish-card:hover {
+    border: 2px solid tomato;
+}
+
+.dish-card:hover .add-button {
+    background-color: rgb(186, 180, 178);
+}
+
+/* Изображение блюда */
+.dish-card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 35px;
+    margin-bottom: 15px;
+    margin-left: auto;          /* Центрируем, если ширина меньше 100% */
+    margin-right: auto;
+}
+
+/* Цена */
+.dish-price {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+
+/* Название блюда */
+.dish-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    flex-grow: 1;
+    text-align: left
+}
+
+/* Вес/объем */
+.dish-weight {
+    color: gray;
+    margin-bottom: 15px;
+}
+
+/* Кнопка "Добавить" */
+.add-button {
+    background-color: #f1eee9;
+    margin-top: auto;
+    padding: 10px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+/* Анимация при нажатии: пружинный «пульс» через transform */
+@keyframes add-pulse {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(0.9); }
+    70%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.add-button.clicked {
+    animation: add-pulse 0.4s ease;
+}
+
+/* Навигационное меню - flexbox */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Активная ссылка */
+#active {
+    color: tomato;
+}
+
+/* Футер прижат к низу */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* ===== Панель перехода к оформлению заказа ===== */
+
+/* Панель прилипает к низу экрана, пока не прокручена до своего места */
+.go-to-order {
+    position: sticky;
+    bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 30px;
+    background-color: #fff;
+    border: 1px solid #000;
+    border-radius: 35px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+/* display: flex выше перекрыл бы атрибут hidden —
+   возвращаем скрытие явным правилом */
+.go-to-order[hidden] {
+    display: none;
+}
+
+/* Текущая стоимость заказа */
+.go-to-order-total {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    text-align: left;
+    margin: 0;
+}
+
+/* Ссылка "Перейти к оформлению" (оформлена как кнопка) */
+.go-to-order-link {
+    padding: 12px 30px;
+    background-color: #ff6b4a;
+    color: #fff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: background-color 0.3s;
+}
+
+.go-to-order-link:hover {
+    background-color: #e55a3a;
+}
+
+/* Ссылка недоступна: состав заказа не соответствует ни одному комбо */
+.go-to-order-link.disabled {
+    background-color: #ccc;
+    color: #777;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .go-to-order {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}
+
+/* Адаптивность ≤800px */
+@media (max-width: 800px) {
+    .dishes-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    nav {
+        justify-content: space-between;
+    }
+
+}
+
+/* Адаптивность ≤600px */
+@media (max-width: 600px) {
+    header h1 {
+        text-align: center;
+    }
+    
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav a {
+        font-size: 24px;
+    }
+    
+    section h2 {
+        text-align: center;
+    }
+    
+    .dishes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dish-card {
+        padding: 20px 30px;
+    }
+
+}
+
+/* Подсветка блюда, добавленного в заказ */
+.dish-card.selected {
+    border: 2px solid tomato;
+}
+
+/* ===== Фильтры ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+/* Сообщение об ошибке загрузки данных с API */
+.load-error {
+    font-size: 18px;
+    color: #b3261e;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #2e7d32;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 0.2s, font-weight 0.2s;
+}
+
+.filter-btn:hover {
+    color: #1b5e20;
+    text-decoration: underline;
+}
+
+/* СТИЛЬ ДЛЯ АКТИВНОГО ФИЛЬТРА */
+.filter-btn.active {
+    color: #1b5e20;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .filters {
+        gap: 15px;
+    }
+    
+    .filter-btn {
+        font-size: 14px;
+    }
+}
+
+/* ===== Блок доступных для заказа комбо ===== */
+
+/* Сетка с вариантами ланчей: 3 колонки в каждой строке */
+.combos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px 20px;
+    margin-bottom: 50px;
+}
+
+/* Заголовок блока */
+.combos-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #000;
+}
+
+/* Карточка одного варианта ланча (flex-контейнер) */
+.combo-card {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Блок одного блюда: главная ось сверху вниз */
+.combo-dish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 80px;
+}
+
+/* Изображение блюда */
+.combo-dish img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+/* Изменение изображения при наведении курсора */
+.combo-dish img:hover {
+    transform: translateY(-10px) scale(1.2);
+}
+
+/* Подпись под изображением блюда */
+.combo-caption {
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    color: #000;
+    margin: 0;
+}
+
+/* Информация о десертах (шрифт меньше подписи на 2 пункта) */
+.combo-note {
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    color: #333;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Адаптивность блока комбо */
+@media (max-width: 800px) {
+    .combos-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .combos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .combo-dish img {
+        width: 60px;
+        height: 60px;
+    }
+}
